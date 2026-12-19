@@ -28,7 +28,7 @@
     '..KHSSSSSSSSSSSSSSHK..',
     '..KSSKKKKSSSSKKKKSSK..',
     '..KSKLLLLKKKKLLLLKSK..',
-    '..KSKLEELKSSKLEELKSK..',
+    '..KSKLLLLKSSKLLLLKSK..',
     '..KSSKKKKSSSSKKKKSSK..',
     '..KSSWWWWWWWWWWWWSSK..',
     '..KSWWWWWWWWWWWWWWSK..',
@@ -53,7 +53,8 @@
     G: ['111', '100', '101', '101', '111'], T: ['111', '010', '010', '010', '010'], M: ['101', '111', '101', '101', '101'],
     R: ['110', '101', '110', '101', '101'], ' ': ['000', '000', '000', '000', '000'],
   };
-  const LINES = ['200 OK', 'SHIPPED!', 'LGTM', 'MERGED!'];
+  const LINES = ['LGTM'];
+  const gaze = { x: 0, y: 1 };
 
   const canvas = document.querySelector<HTMLCanvasElement>('.px canvas');
   const ctx = canvas?.getContext('2d');
@@ -97,8 +98,11 @@
       // you (head bob every few beats, blink every ~3.5 s)
       const bob = Math.floor(t / 650) % 4 === 3 ? 1 : 0;
       const blink = (t % 3600) < 140;
-      const rows = blink ? HERO.map((r, j) => j === 10 ? r.replace(/LLLL/g, 'LKKL') : j === 11 ? r.replace(/E/g, 'L') : r) : HERO;
-      sprite(rows, 70, 14 + bob, C);
+      const hy = 14 + bob;
+      sprite(HERO, 70, hy, C);
+      // eyes: pupils look toward the pointer (desktop), or rest low-centre
+      if (blink) { R(75, hy + 11, 4, 1, '#1b1d2a'); R(83, hy + 11, 4, 1, '#1b1d2a'); }
+      else { R(76 + gaze.x, hy + 10 + gaze.y, 2, 1, '#1b1d2a'); R(84 + gaze.x, hy + 10 + gaze.y, 2, 1, '#1b1d2a'); }
       // laptop: back of the screen, glowing logo, base
       R(66, 33, 30, 14, '#9aa1b0'); R(67, 34, 28, 12, '#cfd4de'); R(67, 34, 28, 2, '#dde1e9');
       const glow = 0.55 + 0.45 * Math.sin(t / 500);
@@ -133,6 +137,17 @@
       ctx.restore();
     };
 
+    // Eyes follow the mouse on devices with a fine pointer.
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      addEventListener('pointermove', (e) => {
+        const r = canvas.getBoundingClientRect(), k = r.width / canvas.width;
+        const hx = r.left + 65 * k, hyc = r.top + 25 * k;
+        const dx = e.clientX - hx, dy = e.clientY - hyc;
+        gaze.x = dx < -30 ? -1 : dx > 30 ? 1 : 0;
+        gaze.y = dy < -10 ? 0 : 1;
+      }, { passive: true });
+      document.documentElement.addEventListener('pointerleave', () => { gaze.x = 0; gaze.y = 1; });
+    }
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (reduce) { draw(2500); }
     else {
