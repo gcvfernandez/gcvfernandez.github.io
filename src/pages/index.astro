@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { NAME, ROLE, LINKEDIN, YEARS, GITHUB, STACK, apps, projects, more } from '../site';
+import { NAME, ROLE, LINKEDIN, YEARS, INDUSTRY, GITHUB, STACK, codexo, experience, projects, more } from '../site';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const dev = import.meta.env.DEV;
@@ -11,51 +11,60 @@ const earlier = more.filter((m) => m.earlier);
 ---
 <Base>
   <section class="hero">
+    <img class="avatar" src="/assets/profile.png" alt="" width="112" height="112" />
     <h1>{NAME}</h1>
-    <p class="role">I’m a software engineer who ships apps to the App Store.</p>
-    <p class="lede">I write Swift for iPhone and Mac and TypeScript for the web. When I catch myself doing a chore twice, I automate it.</p>
-    <div class="cta">
-      <a class="btn" href="#work">See my work</a>
-      {LINKEDIN ? <a class="more" href={LINKEDIN} rel="me noopener" target="_blank">Connect on LinkedIn</a>
-        : dev ? <span class="placeholder">LinkedIn link goes here</span> : <a class="more" href={GITHUB} rel="me noopener" target="_blank">See my GitHub</a>}
-    </div>
+    <p class="role">{ROLE} · Founder of {codexo.name}</p>
     <p class="facts">
-      {YEARS ? <span>{YEARS} years building software</span> : dev ? <span class="placeholder">Years of experience</span> : null}
-      <span>Swift and TypeScript</span>
-      <span>Tuck is live on the App Store</span>
+      {YEARS ? <span>{YEARS} years of experience</span> : dev ? <span class="placeholder">Years of experience</span> : null}
+      {INDUSTRY ? <span>{INDUSTRY}</span> : dev ? <span class="placeholder">Industry</span> : null}
     </p>
+    <div class="cta">
+      <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+      <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
+    </div>
   </section>
 
-  <div id="work">
-    {apps.map((a, i) => (
-      <section class={`product ${i === 0 ? 'p-tuck' : 'p-kubri'}`} aria-labelledby={`app-${i}`}>
-        <div class="copy">
-          <h2 id={`app-${i}`}>{a.name}</h2>
-          <p class="line">{a.line}</p>
-          <p class="body">{a.body}</p>
-          <p class="status">{a.status}</p>
-          {a.link && <p class="links"><a class="more" href={a.link.href} target="_blank" rel="noopener">{a.link.label}</a></p>}
-          <p class="stack">{a.stack.join(' · ')}</p>
-        </div>
-        <div class="shot reveal"><img src={a.image} alt={a.alt} width="1200" height="630" loading={i === 0 ? 'eager' : 'lazy'} /></div>
-      </section>
-    ))}
-  </div>
-
-  <section class="section alt" aria-labelledby="projects">
-    <div class="section-head">
-      <h2 id="projects">Projects.</h2>
-      <p>I built one for my family and friends, and one for my own desk.</p>
+  <section class="codexo" aria-labelledby="codexo-h">
+    <div class="codexo-in">
+      <img class="codexo-logo" src="/assets/codexo-logo.svg" alt="" width="878" height="256" />
+      <div>
+        <h2 id="codexo-h">{codexo.name}</h2>
+        <p class="codexo-role">{codexo.role}</p>
+        <p class="codexo-line">{codexo.line}</p>
+        <ul class="codexo-tags">{codexo.services.map((s) => <li>{s}</li>)}</ul>
+        <a class="more codexo-link" href={codexo.url} target="_blank" rel="noopener">codexodigital.com</a>
+      </div>
     </div>
+  </section>
+
+  <section class="section" id="experience" aria-labelledby="exp-h">
+    <div class="section-head"><h2 id="exp-h">Experience.</h2></div>
+    <ol class="timeline">
+      <li>
+        <span class="dates">Present</span>
+        <div><h3>{codexo.role}</h3><p>{codexo.name}</p></div>
+      </li>
+      {experience.map((r) => (
+        <li>
+          <span class="dates">{r.dates}</span>
+          <div><h3>{r.title}</h3><p>{r.company}</p>{r.summary && <p class="sum">{r.summary}</p>}</div>
+        </li>
+      ))}
+      {!experience.length && dev && <li><span class="dates"><span class="placeholder">Dates</span></span><div><h3><span class="placeholder">Roles from LinkedIn go here</span></h3></div></li>}
+    </ol>
+    <p class="stackline"><span>Stack</span>{STACK.join(' · ')}</p>
+  </section>
+
+  <section class="section alt" id="work" aria-labelledby="side-h">
+    <div class="section-head"><h2 id="side-h">Side projects.</h2></div>
     <div class="cards">
       {projects.map((p) => (
         <article class="card reveal">
-          <a class="pic" href={p.link?.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="1200" height="630" loading="lazy" /></a>
+          <div class="pic"><img src={p.image} alt={p.alt} width="1200" height="630" loading="lazy" /></div>
           <div class="txt">
             <h3>{p.name}</h3>
-            <p class="line">{p.line}</p>
-            <p class="body">{p.body}</p>
-            <p class="foot"><span class="meta">{p.status} · {p.stack.join(' · ')}</span>{p.link && <a class="more" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a>}</p>
+            <p class="body">{p.line}</p>
+            <p class="foot"><span class="meta">{p.status}</span>{p.link && <a class="more" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a>}</p>
           </div>
         </article>
       ))}
@@ -63,10 +72,7 @@ const earlier = more.filter((m) => m.earlier);
   </section>
 
   <section class="section" aria-labelledby="open-source">
-    <div class="section-head">
-      <h2 id="open-source">More on GitHub.</h2>
-      <p>Smaller tools and earlier work. You can read the code for each one on GitHub.</p>
-    </div>
+    <div class="section-head"><h2 id="open-source">More on GitHub.</h2></div>
     <div class="list">
       {open.map((m) => (
         <div class="row"><h3>{m.name}</h3><p>{m.body}</p><a class="more" href={m.href} target="_blank" rel="noopener" aria-label={`${m.name} on GitHub`}>View</a></div>
@@ -78,10 +84,7 @@ const earlier = more.filter((m) => m.earlier);
   </section>
 
   <section class="section alt" id="writing" aria-labelledby="writing-h">
-    <div class="section-head">
-      <h2 id="writing-h">Writing.</h2>
-      <p>I write up the automations I run at home, with the workflows behind them.</p>
-    </div>
+    <div class="section-head"><h2 id="writing-h">Writing.</h2></div>
     {posts.map((p) => (
       <a class="post-card reveal" href={`/posts/${p.id}/`}>
         {p.data.cover && <span class="pic"><img src={p.data.cover} alt="" width="1600" height="667" loading="lazy" /></span>}
@@ -89,35 +92,17 @@ const earlier = more.filter((m) => m.earlier);
           <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
           <h3>{p.data.title}</h3>
           <p>{p.data.description}</p>
-          <span class="more">Read the write-up</span>
+          <span class="more">Read</span>
         </span>
       </a>
     ))}
   </section>
 
-  <section class="section" id="about" aria-labelledby="about-h">
-    <div class="about">
-      <img src="/assets/profile.png" alt={NAME} width="220" height="220" loading="lazy" />
-      <div>
-        <h2 id="about-h" class="big">I take an app from the first sketch to the App Store listing, and I keep fixing it after people download it.</h2>
-        <dl>
-          <dt>Role</dt><dd>{ROLE}</dd>
-          {YEARS ? <><dt>Experience</dt><dd>{YEARS} years building software</dd></> : dev ? <><dt>Experience</dt><dd><span class="placeholder">Years of experience</span></dd></> : null}
-          <dt>Builds</dt><dd>iPhone and Mac apps, web apps, automation</dd>
-          <dt>Stack</dt><dd>{STACK.join(' · ')}</dd>
-          <dt>Elsewhere</dt><dd><a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>{LINKEDIN && <> · <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a></>}</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <section class="contact section alt" aria-labelledby="contact-h">
-    <h2 id="contact-h">Let’s talk.</h2>
-    <p>{LINKEDIN ? "If you’re hiring a software engineer, message me on LinkedIn and tell me what your team builds." : "If you’re hiring a software engineer, you can see all my code on GitHub."}</p>
+  <section class="contact" id="about" aria-labelledby="contact-h">
+    <h2 id="contact-h">Get in touch.</h2>
     <div class="cta">
-      {LINKEDIN ? <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
-        : dev ? <span class="placeholder">LinkedIn button goes here</span> : null}
-      <a class="more" href={GITHUB} rel="me noopener" target="_blank">See my GitHub</a>
+      <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
+      <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
     </div>
   </section>
 </Base>
