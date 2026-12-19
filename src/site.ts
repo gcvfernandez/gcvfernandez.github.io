@@ -1,15 +1,14 @@
 // Everything the site says about you lives here.
-// YEARS, INDUSTRY and the experience list are still to fill in from LinkedIn. While empty,
-// the dev server shows a highlighted placeholder and the published site hides them.
+// Experience comes from LinkedIn (linkedin.com/in/gcvfernandez), newest first.
 
 export const NAME = 'G Fernandez';
 export const ROLE = 'Software engineer';
 export const LINKEDIN = 'https://www.linkedin.com/in/gcvfernandez/';
-export const YEARS = ''; // e.g. '5'
-export const INDUSTRY = ''; // the industry you want to lead with
+export const YEARS = '6+';
+export const INDUSTRY = 'Payments integrations at Google Operations Center';
 export const GITHUB = 'https://github.com/gcvfernandez';
 
-export const STACK = ['TypeScript', 'Node', 'Python', 'Java', 'PostgreSQL', 'Next.js', 'Swift', 'n8n', 'Google Cloud'];
+export const STACK = ['Java', 'REST APIs', 'TypeScript', 'Node', 'Python', 'PostgreSQL', 'Next.js', 'Selenium', 'n8n', 'Google Cloud'];
 
 export const codexo = {
   name: 'Codexo Digital',
@@ -21,7 +20,15 @@ export const codexo = {
 
 // Fill from LinkedIn, newest first.
 export type Role = { title: string; company: string; dates: string; summary?: string };
-export const experience: Role[] = [];
+export const experience: Role[] = [
+  { title: 'Founder', company: 'Codexo Digital', dates: 'Jun 2026 – Present', summary: 'Software development studio building custom software, payroll and HR systems, and integrations.' },
+  { title: 'Technical Lead, 1P/3P Payments Integrations', company: 'Google Operations Center', dates: 'May 2026 – Present', summary: 'Lead a team of technical analysts who onboard new payment partners and configure monetization for Google products.' },
+  { title: 'Tech Process Specialist, Google Standard Payments', company: 'Google Operations Center', dates: 'Sep 2024 – May 2026', summary: 'Led a team integrating third-party payment processors for Play, YouTube, Ads, Cloud, Workspace and other Google products.' },
+  { title: 'Tech Process Senior Associate, Payments Operations APAC & EMEA', company: 'Google Operations Center', dates: 'Mar 2022 – Sep 2024', summary: 'Onboarded new forms of payment (tokenized, cash, card and banking) to Google Standard Payments, and helped launch the company’s first RPA project, which cut MTRT cost by 40%.' },
+  { title: 'Associate Quality Engineer', company: 'Deltek', dates: 'Aug 2021 – Mar 2022', summary: 'Wrote test automation for Deltek Talent Management that cut manual test-data setup time by up to 98%.' },
+  { title: 'Associate Software Engineer', company: 'Safeway Philtech', dates: 'May 2020 – Aug 2021', summary: 'Supported the loyalty and digital offers platform for Albertsons and Safeway supermarkets in the US.' },
+  { title: 'Automation Cadet (internship)', company: 'Deltek', dates: 'Oct 2019 – Mar 2020' },
+];
 
 export type Project = {
   name: string;
