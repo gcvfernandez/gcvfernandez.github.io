@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import HeroCode from '../components/HeroCode.astro';
 import { getCollection } from 'astro:content';
 import { NAME, ROLE, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
 
@@ -7,8 +8,6 @@ const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf(
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const open = more.filter((m) => !m.earlier);
 const earlier = more.filter((m) => m.earlier);
-const byName = Object.fromEntries(projects.map((p) => [p.name, p]));
-const lineup = [byName['Kubri'], byName['Tuck'], null, byName["Cookie's Cards"], byName['Project Hub']];
 ---
 <Base>
   <section class="hero">
@@ -21,11 +20,7 @@ const lineup = [byName['Kubri'], byName['Tuck'], null, byName["Cookie's Cards"],
         <a class="more" href="#work">See my projects</a>
       </div>
     </div>
-    <div class="lineup" aria-hidden="true">
-      {lineup.map((p, i) => p
-        ? <a class={`tile t${i}`} href="#work" tabindex="-1"><img src={p.image} alt="" width="1200" height="630" /></a>
-        : <a class={`tile t${i} tile-codexo`} href="#codexo" tabindex="-1"><img src="/assets/codexo-symbol.svg" alt="" width="120" height="120" /><span>{codexo.name}</span></a>)}
-    </div>
+    <div class="hero-stage"><HeroCode /></div>
   </section>
 
   <section class="codexo" id="codexo" aria-labelledby="codexo-h">

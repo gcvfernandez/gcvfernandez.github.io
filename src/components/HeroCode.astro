@@ -1,0 +1,179 @@
+---
+// Hero animation: an editor types a payment integration, then a request travels
+// app → API → processor → bank and a response comes back. Loops through three examples.
+---
+<div class="hc" role="img" aria-label="Animation: code sends a payment request through a payments API, a processor and a bank, and receives 200 OK">
+  <div class="hc-win">
+    <div class="hc-bar"><i></i><i></i><i></i><span class="hc-file">payments.ts</span></div>
+    <pre class="hc-code"><code></code><span class="hc-caret"></span></pre>
+    <div class="hc-out" aria-hidden="true"></div>
+  </div>
+  <div class="hc-flow" aria-hidden="true">
+    <div class="hc-line"></div>
+    <div class="hc-node" data-i="0"><b>{'</>'}</b><span>Your app</span></div>
+    <div class="hc-node" data-i="1"><b>API</b><span>Payments API</span></div>
+    <div class="hc-node" data-i="2"><b>⇄</b><span>Processor</span></div>
+    <div class="hc-node" data-i="3"><b>$</b><span>Bank</span></div>
+    <div class="hc-packet"></div>
+    <div class="hc-badge"></div>
+  </div>
+</div>
+
+<style>
+  .hc {
+    max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.35fr 1fr;
+    background: #0d1017; border-radius: 24px; overflow: hidden; text-align: left;
+    box-shadow: 0 40px 90px rgba(13, 16, 23, .28), 0 0 0 1px rgba(255, 255, 255, .06) inset;
+  }
+  .hc-win { padding: 0 0 18px; border-right: 1px solid #1c212c; min-height: 380px; display: flex; flex-direction: column; }
+  .hc-bar { display: flex; align-items: center; gap: 8px; padding: 14px 18px; border-bottom: 1px solid #1c212c; }
+  .hc-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2a303c; }
+  .hc-bar i:first-child { background: #ff5f57; } .hc-bar i:nth-child(2) { background: #febc2e; } .hc-bar i:nth-child(3) { background: #28c840; }
+  .hc-file { margin-left: 10px; font: 13px ui-monospace, "SF Mono", Menlo, monospace; color: #8a93a6; }
+  .hc-code { margin: 0; padding: 22px 26px 0; font: 15px/1.75 ui-monospace, "SF Mono", Menlo, monospace; color: #d6dcea; white-space: pre; flex: 1; overflow: hidden; }
+  .hc-caret { display: inline-block; width: 8px; height: 18px; background: #c4f23a; vertical-align: -3px; margin-left: 1px; animation: hc-blink 1s steps(1) infinite; }
+  @keyframes hc-blink { 50% { opacity: 0; } }
+  .hc-code :global(.k) { color: #8ab4ff; } .hc-code :global(.s) { color: #c4f23a; } .hc-code :global(.n) { color: #ffb86b; }
+  .hc-code :global(.c) { color: #5f687a; } .hc-code :global(.f) { color: #ffffff; } .hc-code :global(.p) { color: #8a93a6; }
+  .hc-out { margin: 12px 26px 0; padding: 12px 14px; border-radius: 12px; background: #11151d; font: 13.5px/1.7 ui-monospace, "SF Mono", Menlo, monospace; color: #8a93a6; min-height: 70px; }
+  .hc-out :global(.ok) { color: #c4f23a; } .hc-out :global(.req) { color: #8ab4ff; }
+
+  .hc-flow {
+    position: relative; display: flex; flex-direction: column; justify-content: space-between; padding: 34px 40px;
+    background: radial-gradient(rgba(255, 255, 255, .05) 1px, transparent 1.2px) 0 0 / 18px 18px, #0b0e14;
+  }
+  .hc-line { position: absolute; left: 66px; top: 58px; bottom: 58px; width: 2px; background: linear-gradient(#232937, #232937) ; }
+  .hc-node {
+    position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 10px 16px 10px 10px; border-radius: 14px;
+    background: #121620; border: 1px solid #222838; color: #8a93a6; font: 500 15px -apple-system, BlinkMacSystemFont, sans-serif;
+    transition: border-color .35s, color .35s, box-shadow .35s; width: 100%;
+  }
+  .hc-node b { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: #1a1f2b; color: #d6dcea; font: 600 12px ui-monospace, Menlo, monospace; }
+  .hc-node.on { border-color: rgba(196, 242, 58, .7); color: #f4f6fb; box-shadow: 0 0 0 4px rgba(196, 242, 58, .08), 0 0 24px rgba(196, 242, 58, .18); }
+  .hc-node.on b { background: #c4f23a; color: #0b0e14; }
+  .hc-packet { position: absolute; z-index: 2; width: 12px; height: 12px; margin: -6px 0 0 -6px; border-radius: 50%; background: #c4f23a; box-shadow: 0 0 14px #c4f23a; opacity: 0; left: 0; top: 0; }
+  .hc-packet.back { background: #8ab4ff; box-shadow: 0 0 14px #8ab4ff; }
+  .hc-badge { position: absolute; right: 26px; top: 28px; font: 600 13px ui-monospace, Menlo, monospace; color: #0b0e14; background: #c4f23a; padding: 6px 10px; border-radius: 999px; opacity: 0; transform: translateY(-6px); transition: opacity .4s, transform .4s; }
+  .hc-badge.show { opacity: 1; transform: none; }
+
+  @media (max-width: 820px) {
+    .hc { grid-template-columns: 1fr; border-radius: 18px; }
+    .hc-win { min-height: 0; border-right: 0; border-bottom: 1px solid #1c212c; }
+    .hc-code { font-size: 12.5px; padding: 16px 16px 0; min-height: 220px; }
+    .hc-out { margin: 10px 16px 0; font-size: 12px; min-height: 56px; }
+    .hc-flow { flex-direction: row; padding: 54px 12px 18px; gap: 6px; }
+    .hc-line { left: 30px; right: 30px; top: 78px; bottom: auto; width: auto; height: 2px; }
+    .hc-node { flex-direction: column; gap: 6px; padding: 8px 4px; font-size: 11px; width: 23%; text-align: center; }
+    .hc-node b { width: 30px; height: 30px; }
+    .hc-badge { top: 14px; right: 12px; font-size: 11px; }
+  }
+</style>
+
+<script>
+  type Seg = [string, string];
+  const tok = (line: string): Seg[] => {
+    if (line.trimStart().startsWith('//')) return [['c', line]];
+    const out: Seg[] = [];
+    const re = /('[^']*'|\b(?:const|await|import|from|return)\b|\b\d[\d_]*\b|[A-Za-z_$][\w$]*(?=\()|[{}().,:;=]|\s+|[^\s'{}().,:;=]+)/g;
+    for (const m of line.match(re) ?? []) {
+      const cls = m.startsWith("'") ? 's' : /^(const|await|import|from|return)$/.test(m) ? 'k' : /^\d/.test(m) ? 'n' : /^[{}().,:;=]$/.test(m) ? 'p' : '';
+      out.push([cls, m]);
+    }
+    return out;
+  };
+  const esc = (s: string) => s.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]!));
+
+  const scenes = [
+    {
+      file: 'charge.ts',
+      code: ["import { payments } from './gateway';", '', 'const charge = await payments.charge({', '  amount: 4900,', "  currency: 'USD',", "  method: 'card',", '  idempotencyKey: order.id,', '});'],
+      req: 'POST /v1/charges', res: '200 OK  authorized', ms: 138,
+    },
+    {
+      file: 'refund.ts',
+      code: ['// customer asked for a refund', 'const refund = await payments.refund({', '  chargeId: charge.id,', '  amount: 4900,', "  reason: 'requested_by_customer',", '});'],
+      req: 'POST /v1/refunds', res: '200 OK  refunded', ms: 96,
+    },
+    {
+      file: 'onboard.ts',
+      code: ['// connect a new payment partner', 'const partner = await partners.onboard({', "  type: 'bank',", "  methods: ['card', 'bank_transfer'],", "  settlement: 'daily',", '});'],
+      req: 'POST /v1/partners', res: '201 Created  partner live', ms: 212,
+    },
+  ];
+
+  const root = document.querySelector<HTMLElement>('.hc');
+  if (root) {
+    const codeEl = root.querySelector('code')!;
+    const out = root.querySelector<HTMLElement>('.hc-out')!;
+    const file = root.querySelector<HTMLElement>('.hc-file')!;
+    const flow = root.querySelector<HTMLElement>('.hc-flow')!;
+    const nodes = [...root.querySelectorAll<HTMLElement>('.hc-node')];
+    const packet = root.querySelector<HTMLElement>('.hc-packet')!;
+    const badge = root.querySelector<HTMLElement>('.hc-badge')!;
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    let visible = false;
+    const wait = (ms: number) => new Promise<void>((r) => {
+      const step = () => { if (visible && !document.hidden) { ms -= 50; } if (ms <= 0) r(); else setTimeout(step, 50); };
+      setTimeout(step, 50);
+    });
+    const center = (el: HTMLElement) => {
+      const f = flow.getBoundingClientRect(), b = el.querySelector('b')!.getBoundingClientRect();
+      return { x: b.left - f.left + b.width / 2, y: b.top - f.top + b.height / 2 };
+    };
+    const moveTo = (el: HTMLElement, ms: number) => new Promise<void>((r) => {
+      const to = center(el);
+      packet.style.transition = `left ${ms}ms cubic-bezier(.45,0,.2,1), top ${ms}ms cubic-bezier(.45,0,.2,1)`;
+      packet.style.left = to.x + 'px'; packet.style.top = to.y + 'px';
+      wait(ms).then(r);
+    });
+    const render = (lines: string[], chars: number) => {
+      let left = chars, html = '';
+      for (const [li, line] of lines.entries()) {
+        if (left <= 0) break;
+        for (const [cls, text] of tok(line)) {
+          if (left <= 0) break;
+          const t = text.slice(0, left); left -= t.length;
+          html += cls ? `<span class="${cls}">${esc(t)}</span>` : esc(t);
+        }
+        if (li < lines.length - 1 && left > 0) { html += '\n'; left -= 1; }
+      }
+      codeEl.innerHTML = html;
+    };
+    const total = (lines: string[]) => lines.join('\n').length;
+    const finish = (s: typeof scenes[number]) => {
+      out.innerHTML = `<span class="req">→ ${s.req}</span><br><span class="ok">← ${s.res}</span>  ${s.ms} ms`;
+      badge.textContent = s.res.split('  ')[0]; badge.classList.add('show');
+    };
+
+    const play = async () => {
+      for (let n = 0; ; n = (n + 1) % scenes.length) {
+        const s = scenes[n];
+        file.textContent = s.file; out.innerHTML = '<span>Ready.</span>'; badge.classList.remove('show');
+        nodes.forEach((x) => x.classList.remove('on'));
+        const len = total(s.code);
+        for (let c = 0; c <= len; c += 2) { render(s.code, c); await wait(26); }
+        await wait(350);
+        out.innerHTML = `<span class="req">→ ${s.req}</span>`;
+        const start = center(nodes[0]);
+        packet.classList.remove('back'); packet.style.transition = 'none';
+        packet.style.left = start.x + 'px'; packet.style.top = start.y + 'px'; packet.style.opacity = '1';
+        nodes[0].classList.add('on');
+        for (let i = 1; i < nodes.length; i++) { await moveTo(nodes[i], 520); nodes[i].classList.add('on'); }
+        await wait(250); packet.classList.add('back');
+        for (let i = nodes.length - 2; i >= 0; i--) await moveTo(nodes[i], 380);
+        packet.style.opacity = '0';
+        finish(s);
+        await wait(2600);
+      }
+    };
+
+    if (reduce) {
+      const s = scenes[0]; file.textContent = s.file; render(s.code, total(s.code)); nodes.forEach((x) => x.classList.add('on')); finish(s);
+      root.querySelector<HTMLElement>('.hc-caret')!.style.display = 'none';
+    } else {
+      new IntersectionObserver((e) => { visible = e[0].isIntersecting; }, { threshold: 0.2 }).observe(root);
+      play();
+    }
+  }
+</script>
