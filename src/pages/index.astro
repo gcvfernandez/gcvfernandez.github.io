@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import HeroCode from '../components/HeroCode.astro';
+import PixelDesk from '../components/PixelDesk.astro';
 import { getCollection } from 'astro:content';
 import { NAME, ROLE, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
 
@@ -20,7 +20,7 @@ const earlier = more.filter((m) => m.earlier);
         <a class="more" href="#work">See my projects</a>
       </div>
     </div>
-    <div class="hero-stage"><HeroCode /></div>
+    <div class="hero-stage"><PixelDesk /></div>
   </section>
 
   <section class="codexo" id="codexo" aria-labelledby="codexo-h">
