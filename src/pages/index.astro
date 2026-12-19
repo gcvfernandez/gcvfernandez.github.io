@@ -1,0 +1,123 @@
+---
+import Base from '../layouts/Base.astro';
+import { getCollection } from 'astro:content';
+import { NAME, ROLE, LINKEDIN, YEARS, GITHUB, STACK, apps, projects, more } from '../site';
+
+const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+const dev = import.meta.env.DEV;
+const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const open = more.filter((m) => !m.earlier);
+const earlier = more.filter((m) => m.earlier);
+---
+<Base>
+  <section class="hero">
+    <h1>{NAME}</h1>
+    <p class="role">{ROLE}. I build apps people use.</p>
+    <p class="lede">Native iPhone and Mac apps, web apps, and automation that takes repetitive work off people’s plates, carried all the way from idea to the App Store.</p>
+    <div class="cta">
+      <a class="btn" href="#work">See my work</a>
+      {LINKEDIN ? <a class="more" href={LINKEDIN} rel="me noopener" target="_blank">Connect on LinkedIn</a>
+        : dev ? <span class="placeholder">LinkedIn link goes here</span> : <a class="more" href={GITHUB} rel="me noopener" target="_blank">See my GitHub</a>}
+    </div>
+    <p class="facts">
+      {YEARS ? <span>{YEARS} years building software</span> : dev ? <span class="placeholder">Years of experience</span> : null}
+      <span>Swift and TypeScript</span>
+      <span>Shipping on the App Store</span>
+    </p>
+  </section>
+
+  <div id="work">
+    {apps.map((a, i) => (
+      <section class={`product ${i === 0 ? 'p-tuck' : 'p-kubri'}`} aria-labelledby={`app-${i}`}>
+        <div class="copy">
+          <h2 id={`app-${i}`}>{a.name}</h2>
+          <p class="line">{a.line}</p>
+          <p class="body">{a.body}</p>
+          <p class="status">{a.status}</p>
+          {a.link && <p class="links"><a class="more" href={a.link.href} target="_blank" rel="noopener">{a.link.label}</a></p>}
+          <p class="stack">{a.stack.join(' · ')}</p>
+        </div>
+        <div class="shot reveal"><img src={a.image} alt={a.alt} width="1200" height="630" loading={i === 0 ? 'eager' : 'lazy'} /></div>
+      </section>
+    ))}
+  </div>
+
+  <section class="section alt" aria-labelledby="projects">
+    <div class="section-head">
+      <h2 id="projects">Projects.</h2>
+      <p>Things I built for people I know, and for myself.</p>
+    </div>
+    <div class="cards">
+      {projects.map((p) => (
+        <article class="card reveal">
+          <a class="pic" href={p.link?.href} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true"><img src={p.image} alt="" width="1200" height="630" loading="lazy" /></a>
+          <div class="txt">
+            <h3>{p.name}</h3>
+            <p class="line">{p.line}</p>
+            <p class="body">{p.body}</p>
+            <p class="foot"><span class="meta">{p.status} · {p.stack.join(' · ')}</span>{p.link && <a class="more" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a>}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="open-source">
+    <div class="section-head">
+      <h2 id="open-source">More on GitHub.</h2>
+      <p>Smaller tools and earlier work, all open source.</p>
+    </div>
+    <div class="list">
+      {open.map((m) => (
+        <div class="row"><h3>{m.name}</h3><p>{m.body}</p><a class="more" href={m.href} target="_blank" rel="noopener" aria-label={`${m.name} on GitHub`}>View</a></div>
+      ))}
+      {earlier.map((m) => (
+        <div class="row"><h3>{m.name}<span class="tag">Earlier</span></h3><p>{m.body}</p><a class="more" href={m.href} target="_blank" rel="noopener" aria-label={`${m.name} on GitHub`}>View</a></div>
+      ))}
+    </div>
+  </section>
+
+  <section class="section alt" id="writing" aria-labelledby="writing-h">
+    <div class="section-head">
+      <h2 id="writing-h">Writing.</h2>
+      <p>Write-ups of the automation I build for everyday life.</p>
+    </div>
+    {posts.map((p) => (
+      <a class="post-card reveal" href={`/posts/${p.id}/`}>
+        {p.data.cover && <span class="pic"><img src={p.data.cover} alt="" width="1600" height="667" loading="lazy" /></span>}
+        <span class="txt">
+          <time datetime={p.data.date.toISOString()}>{fmt(p.data.date)}</time>
+          <h3>{p.data.title}</h3>
+          <p>{p.data.description}</p>
+          <span class="more">Read the write-up</span>
+        </span>
+      </a>
+    ))}
+  </section>
+
+  <section class="section" id="about" aria-labelledby="about-h">
+    <div class="about">
+      <img src="/assets/profile.png" alt={NAME} width="220" height="220" loading="lazy" />
+      <div>
+        <h2 id="about-h" class="big">I like taking an idea all the way to something people actually use: designed, built, shipped and looked after.</h2>
+        <dl>
+          <dt>Role</dt><dd>{ROLE}</dd>
+          {YEARS ? <><dt>Experience</dt><dd>{YEARS} years building software</dd></> : dev ? <><dt>Experience</dt><dd><span class="placeholder">Years of experience</span></dd></> : null}
+          <dt>Builds</dt><dd>iPhone and Mac apps, web apps, automation</dd>
+          <dt>Stack</dt><dd>{STACK.join(' · ')}</dd>
+          <dt>Elsewhere</dt><dd><a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>{LINKEDIN && <> · <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a></>}</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact section alt" aria-labelledby="contact-h">
+    <h2 id="contact-h">Let’s talk.</h2>
+    <p>Hiring a software engineer? I’d like to hear what you’re building.</p>
+    <div class="cta">
+      {LINKEDIN ? <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
+        : dev ? <span class="placeholder">LinkedIn button goes here</span> : null}
+      <a class="more" href={GITHUB} rel="me noopener" target="_blank">See my GitHub</a>
+    </div>
+  </section>
+</Base>
