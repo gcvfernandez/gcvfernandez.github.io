@@ -1,0 +1,27 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getCollection, render } from 'astro:content';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const date = post.data.date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const words = (post.body ?? '').split(/\s+/).filter(Boolean).length;
+const minutes = Math.max(1, Math.round(words / 230));
+---
+<Base title={post.data.title} description={post.data.description} image={post.data.cover}>
+  <article>
+    <header class="article">
+      <a class="back" href="/#writing">‹ All writing</a>
+      <h1>{post.data.title}</h1>
+      <p class="dek">{post.data.description}</p>
+      <p class="meta"><time datetime={post.data.date.toISOString()}>{date}</time><span>{minutes} min read</span><span>{post.data.tags.join(', ')}</span></p>
+    </header>
+    {post.data.cover && <figure class="cover"><img src={post.data.cover} alt="The full n8n workflow" width="1600" height="667" /></figure>}
+    <div class="prose"><Content /></div>
+  </article>
+</Base>

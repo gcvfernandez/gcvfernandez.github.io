@@ -1,0 +1,66 @@
+---
+import '../styles/global.css';
+import { NAME, ROLE, LINKEDIN, GITHUB } from '../site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+}
+const { title, description = `${NAME}, ${ROLE.toLowerCase()}: iPhone and Mac apps, web apps and automation.`, image = '/assets/work/tuck.jpg' } = Astro.props;
+const fullTitle = title ? `${title} · ${NAME}` : `${NAME} · ${ROLE}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const ogImage = new URL(image, Astro.site);
+const dev = import.meta.env.DEV;
+const onHome = Astro.url.pathname === '/';
+const base = onHome ? '' : '/';
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <nav class="nav-in" aria-label="Main">
+        <a class="home" href="/">{NAME}</a>
+        <a href={`${base}#work`}>Work</a>
+        <a href={`${base}#writing`}>Writing</a>
+        <a class="hide-s" href={`${base}#about`}>About</a>
+        {LINKEDIN ? <a class="pill" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+          : dev ? <span class="placeholder">LinkedIn URL needed</span>
+          : <a class="pill" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>}
+      </nav>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer>
+      <div class="in">
+        <span>© {new Date().getFullYear()} {NAME}</span>
+        <span><a href={GITHUB} rel="me noopener" target="_blank">GitHub</a>{LINKEDIN && <> · <a href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a></>}</span>
+      </div>
+    </footer>
+    <script is:inline>
+      (() => {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach((e) => e.classList.add('in')); return; }
+        const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
+        els.forEach((e) => io.observe(e));
+      })();
+    </script>
+  </body>
+</html>
