@@ -1,25 +1,26 @@
-# Codexo Tech
+# gcvfernandez.github.io
 
-Source for **[gcvfernandez.github.io](https://gcvfernandez.github.io)**, a playground for tech and automation projects: write-ups of tools I build to automate everyday work.
+Source for **[gcvfernandez.github.io](https://gcvfernandez.github.io)**, the portfolio of Gian Fernandez: software engineer in payments integrations and founder of Codexo Digital.
 
-## Posts
+## Stack
 
-- [Building an Automatic Monthly Statement Tracker with n8n](https://gcvfernandez.github.io/posts/n8n-statement-automation/): pulling bills and password-protected credit card statements from Gmail and Drive into one Google Sheet with a local n8n workflow.
+- [Astro](https://astro.build), static output, plain CSS
+- Deployed to GitHub Pages by GitHub Actions ([`deploy.yml`](.github/workflows/deploy.yml)) on every push to `main`
+- Node 24 (see `.nvmrc`)
 
-## How it's built
-
-- [Jekyll](https://jekyllrb.com) with the [Chirpy](https://github.com/cotes2020/jekyll-theme-chirpy) theme
-- Deployed to GitHub Pages by GitHub Actions ([`pages-deploy.yml`](.github/workflows/pages-deploy.yml)) on every push to `main`
-
-Run it locally:
+## Run it locally
 
 ```bash
-bundle install
-bundle exec jekyll serve   # http://127.0.0.1:4000
+npm install
+npm run dev      # http://localhost:4321
+npm run build    # outputs to dist/
 ```
 
-Posts live in [`_posts/`](_posts), images in [`assets/`](assets).
+## Where things live
 
-## License
-
-Theme: [MIT](LICENSE), by Cotes Chung. Posts and images © G Fernandez.
+- `src/site.ts`: all the copy and project data
+- `src/pages/index.astro`: the home page
+- `src/components/PixelDesk.astro`: the pixel desk scene in the hero
+- `src/components/Mark.astro`: the pixel-sprite logo
+- `src/content/posts/`: writing, in Markdown
+- `public/assets/`: images
