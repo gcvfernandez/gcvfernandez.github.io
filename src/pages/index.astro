@@ -1,30 +1,34 @@
 ---
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
-import { NAME, ROLE, LINKEDIN, YEARS, INDUSTRY, GITHUB, STACK, codexo, experience, projects, more } from '../site';
+import { NAME, ROLE, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
-const dev = import.meta.env.DEV;
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const open = more.filter((m) => !m.earlier);
 const earlier = more.filter((m) => m.earlier);
+const byName = Object.fromEntries(projects.map((p) => [p.name, p]));
+const lineup = [byName['Kubri'], byName['Tuck'], null, byName["Cookie's Cards"], byName['Project Hub']];
 ---
 <Base>
   <section class="hero">
-    <img class="avatar" src="/assets/profile.png" alt="" width="112" height="112" />
-    <h1>{NAME}</h1>
-    <p class="role">{ROLE} · Founder of {codexo.name}</p>
-    <p class="facts">
-      {YEARS ? <span>{YEARS} years of experience</span> : dev ? <span class="placeholder">Years of experience</span> : null}
-      {INDUSTRY ? <span>{INDUSTRY}</span> : dev ? <span class="placeholder">Industry</span> : null}
-    </p>
-    <div class="cta">
-      <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
-      <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
+    <div class="hero-copy">
+      <h1>{NAME}</h1>
+      <p class="role">{ROLE} · Founder of {codexo.name}</p>
+      <p class="lede">{HEADLINE}</p>
+      <div class="cta">
+        <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Connect on LinkedIn</a>
+        <a class="more" href="#work">See my projects</a>
+      </div>
+    </div>
+    <div class="lineup" aria-hidden="true">
+      {lineup.map((p, i) => p
+        ? <a class={`tile t${i}`} href="#work" tabindex="-1"><img src={p.image} alt="" width="1200" height="630" /></a>
+        : <a class={`tile t${i} tile-codexo`} href="#codexo" tabindex="-1"><img src="/assets/codexo-symbol.svg" alt="" width="120" height="120" /><span>{codexo.name}</span></a>)}
     </div>
   </section>
 
-  <section class="codexo" aria-labelledby="codexo-h">
+  <section class="codexo" id="codexo" aria-labelledby="codexo-h">
     <div class="codexo-in">
       <img class="codexo-logo" src="/assets/codexo-logo.svg" alt="" width="878" height="256" />
       <div>
@@ -37,30 +41,20 @@ const earlier = more.filter((m) => m.earlier);
     </div>
   </section>
 
-  <section class="section" id="experience" aria-labelledby="exp-h">
-    <div class="section-head"><h2 id="exp-h">Experience.</h2></div>
-    <ol class="timeline">
-      {experience.map((r) => (
-        <li>
-          <span class="dates">{r.dates}</span>
-          <div><h3>{r.title}</h3><p>{r.company}</p>{r.summary && <p class="sum">{r.summary}</p>}</div>
-        </li>
-      ))}
-      {!experience.length && dev && <li><span class="dates"><span class="placeholder">Dates</span></span><div><h3><span class="placeholder">Roles from LinkedIn go here</span></h3></div></li>}
-    </ol>
-    <p class="stackline"><span>Stack</span>{STACK.join(' · ')}</p>
-  </section>
-
-  <section class="section alt" id="work" aria-labelledby="side-h">
-    <div class="section-head"><h2 id="side-h">Side projects.</h2></div>
+  <section class="section alt" id="work" aria-labelledby="work-h">
+    <div class="section-head"><h2 id="work-h">Projects.</h2></div>
     <div class="cards">
       {projects.map((p) => (
         <article class="card reveal">
           <div class="pic"><img src={p.image} alt={p.alt} width="1200" height="630" loading="lazy" /></div>
           <div class="txt">
+            <p class="status">{p.status}</p>
             <h3>{p.name}</h3>
-            <p class="body">{p.line}</p>
-            <p class="foot"><span class="meta">{p.status}</span>{p.link && <a class="more" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a>}</p>
+            <p class="line">{p.line}</p>
+            <p class="body">{p.body}</p>
+            <ul class="points">{p.points.map((pt) => <li>{pt}</li>)}</ul>
+            <ul class="chips">{p.stack.map((t) => <li>{t}</li>)}</ul>
+            {p.link && <p class="foot"><a class="more" href={p.link.href} target="_blank" rel="noopener">{p.link.label}</a></p>}
           </div>
         </article>
       ))}
@@ -77,6 +71,7 @@ const earlier = more.filter((m) => m.earlier);
         <div class="row"><h3>{m.name}<span class="tag">Earlier</span></h3><p>{m.body}</p><a class="more" href={m.href} target="_blank" rel="noopener" aria-label={`${m.name} on GitHub`}>View</a></div>
       ))}
     </div>
+    <p class="stackline"><span>Stack</span>{STACK.join(' · ')}</p>
   </section>
 
   <section class="section alt" id="writing" aria-labelledby="writing-h">

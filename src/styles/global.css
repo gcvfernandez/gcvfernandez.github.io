@@ -242,3 +242,62 @@ footer a { color: var(--ink-2); }
   .codexo-logo { width: 200px; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
 }
+
+/* ---------- v3: logo, lineup hero, fuller cards ---------- */
+.nav .home { display: inline-flex; align-items: center; gap: 10px; }
+.mark { flex: none; display: block; }
+
+.hero { max-width: none; padding: 104px 22px 0; overflow: hidden; background: linear-gradient(180deg, #fff 0%, #fff 55%, var(--alt) 100%); }
+.hero-copy { max-width: 860px; margin: 0 auto; }
+.hero .role { font-size: clamp(22px, 2.8vw, 32px); margin-top: 12px; }
+.hero .lede { font-size: clamp(19px, 1.9vw, 23px); line-height: 1.42; color: var(--ink-2); max-width: 780px; margin: 24px auto 0; }
+.hero .cta { margin-top: 34px; }
+
+.lineup { display: flex; justify-content: center; align-items: flex-start; margin: 56px auto 0; padding-top: 20px; max-width: 1400px; height: 236px; }
+.tile {
+  --r: 0deg; --y: 0px;
+  flex: none; width: 330px; aspect-ratio: 1200 / 630; margin: 0 -38px; border-radius: 20px; overflow: hidden; display: block;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .05);
+  transform: translateY(var(--y)) rotate(var(--r)); transform-origin: 50% 120%;
+  transition: transform .5s var(--ease), box-shadow .5s var(--ease);
+  background: #000;
+}
+.tile img { width: 100%; height: 100%; object-fit: cover; }
+.tile:hover { transform: translateY(calc(var(--y) - 14px)) rotate(var(--r)); box-shadow: 0 28px 56px rgba(0, 0, 0, .22), 0 0 0 1px rgba(0, 0, 0, .05); }
+.t0 { --r: -10deg; --y: 34px; z-index: 1; }
+.t1 { --r: -5deg; --y: 8px; z-index: 2; }
+.t2 { --r: 0deg; --y: -8px; z-index: 3; width: 360px; }
+.t3 { --r: 5deg; --y: 8px; z-index: 2; }
+.t4 { --r: 10deg; --y: 34px; z-index: 1; }
+.tile-codexo { background: #07090f; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #f4f6fb; font-weight: 600; font-size: 17px; letter-spacing: -.01em; }
+.tile-codexo img { width: 64px; height: 64px; object-fit: contain; }
+
+.js .tile { animation: fan .9s var(--ease) both; }
+.js .t1, .js .t3 { animation-delay: .08s; }
+.js .t0, .js .t4 { animation-delay: .16s; }
+@keyframes fan { from { transform: translateY(80px) rotate(0deg); opacity: 0; } to { transform: translateY(var(--y)) rotate(var(--r)); opacity: 1; } }
+
+.section.alt + .section, .hero + .codexo { margin-top: 0; }
+
+/* fuller project cards */
+.card .status { font-size: 13px; font-weight: 600; color: #b4561c; }
+.card h3 { font-size: 30px; }
+.card .line { font-size: 19px; }
+.card .points { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+.card .points li { position: relative; padding-left: 18px; font-size: 16px; color: var(--ink); }
+.card .points li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 6px; height: 6px; border-radius: 50%; background: var(--line); }
+.card .chips { margin: 10px 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.card .chips li { font-size: 13px; color: var(--ink-2); background: var(--alt); border-radius: 999px; padding: 4px 11px; }
+.card .foot { margin-top: auto; padding-top: 14px; }
+
+@media (prefers-reduced-motion: reduce) { .js .tile { animation: none; } .tile { transition: none; } }
+@media (max-width: 1100px) { .t0, .t4 { display: none; } }
+@media (max-width: 820px) {
+  .hero { padding-top: 72px; }
+  .lineup { height: 150px; margin-top: 40px; }
+  .tile { width: 210px; margin: 0 -40px; border-radius: 14px; }
+  .t2 { width: 230px; }
+  .tile-codexo img { width: 40px; height: 40px; }
+  .tile-codexo { font-size: 14px; gap: 8px; }
+  .nav .home { font-size: 15px; }
+}
