@@ -306,3 +306,23 @@ footer a { color: var(--ink-2); }
 .hero { padding-bottom: 104px; }
 .hero-stage { max-width: 1040px; margin: 64px auto 0; }
 @media (max-width: 820px) { .hero { padding-bottom: 64px; } .hero-stage { margin-top: 44px; } }
+
+/* ---------- v5: no header at the top; slim bar after the hero ---------- */
+.bar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 52px;
+  background: rgba(255, 255, 255, .82); backdrop-filter: saturate(1.8) blur(20px); -webkit-backdrop-filter: saturate(1.8) blur(20px);
+  border-bottom: 1px solid rgba(0, 0, 0, .08);
+  transform: translateY(-100%); opacity: 0; visibility: hidden;
+  transition: transform .4s var(--ease), opacity .3s, visibility 0s .4s;
+}
+.bar.show { transform: none; opacity: 1; visibility: visible; transition: transform .4s var(--ease), opacity .3s; }
+html:not(.js) .bar { position: static; transform: none; opacity: 1; visibility: visible; }
+.bar-in { max-width: var(--text); margin: 0 auto; height: 100%; display: flex; align-items: center; gap: 28px; padding: 0 22px; font-size: 14px; }
+.bar a { color: var(--ink); opacity: .85; }
+.bar a:hover { opacity: 1; text-decoration: none; }
+.bar .home { font-weight: 600; font-size: 17px; letter-spacing: -.02em; margin-right: auto; opacity: 1; white-space: nowrap; }
+.bar .pill { opacity: 1; }
+.hero { padding-top: 120px; }
+.article { padding-top: 56px; }
+@media (max-width: 820px) { .bar-in { gap: 16px; font-size: 13px; } .bar .hide-s { display: none; } .bar .home { font-size: 15px; } .hero { padding-top: 80px; } }
+@media (prefers-reduced-motion: reduce) { .bar, .bar.show { transition: none; } }

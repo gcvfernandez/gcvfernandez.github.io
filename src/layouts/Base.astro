@@ -1,7 +1,6 @@
 ---
 import '../styles/global.css';
 import { NAME, ROLE, LINKEDIN, GITHUB } from '../site';
-import Mark from '../components/Mark.astro';
 
 interface Props {
   title?: string;
@@ -12,9 +11,7 @@ const { title, description = `${NAME}, ${ROLE.toLowerCase()} and founder of Code
 const fullTitle = title ? `${title} · ${NAME}` : `${NAME} · ${ROLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
-const dev = import.meta.env.DEV;
 const onHome = Astro.url.pathname === '/';
-const base = onHome ? '' : '/';
 ---
 <!doctype html>
 <html lang="en">
@@ -35,17 +32,16 @@ const base = onHome ? '' : '/';
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="nav">
-      <nav class="nav-in" aria-label="Main">
-        <a class="home" href="/"><Mark size={32} />{NAME}</a>
-        <a href={`${base}#work`}>Projects</a>
-        <a class="hide-s" href={`${base}#codexo`}>Codexo</a>
-        <a class="hide-s" href={`${base}#writing`}>Writing</a>
-        {LINKEDIN ? <a class="pill" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
-          : dev ? <span class="placeholder">LinkedIn URL needed</span>
-          : <a class="pill" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>}
-      </nav>
-    </header>
+    {onHome && (
+      <header class="bar" id="bar">
+        <nav class="bar-in" aria-label="Main">
+          <a class="home" href="#top">{NAME}</a>
+          <a href="#work">Projects</a>
+          <a class="hide-s" href="#writing">Writing</a>
+          <a class="pill" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
+        </nav>
+      </header>
+    )}
     <main id="main">
       <slot />
     </main>
@@ -61,6 +57,12 @@ const base = onHome ? '' : '/';
         if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) { els.forEach((e) => e.classList.add('in')); return; }
         const io = new IntersectionObserver((entries) => entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } }), { rootMargin: '0px 0px -8% 0px' });
         els.forEach((e) => io.observe(e));
+      })();
+      (() => {
+        // Show the slim bar only once the hero has scrolled out of view.
+        const bar = document.getElementById('bar'), hero = document.querySelector('.hero');
+        if (!bar || !hero || !('IntersectionObserver' in window)) return;
+        new IntersectionObserver(([e]) => bar.classList.toggle('show', !e.isIntersecting), { rootMargin: '-80px 0px 0px 0px' }).observe(hero);
       })();
     </script>
   </body>
