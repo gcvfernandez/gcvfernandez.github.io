@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import PixelDesk from '../components/PixelDesk.astro';
 import PixelMug from '../components/PixelMug.astro';
 import { getCollection } from 'astro:content';
-import { NAME, ROLE, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
+import { NAME, ROLE, EMPLOYER, WORKED_AT, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
 
 const posts = (await getCollection('posts')).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const fmt = (d: Date) => d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
@@ -14,12 +14,16 @@ const earlier = more.filter((m) => m.earlier);
   <section class="hero" id="top">
     <div class="hero-copy">
       <h1>{NAME}</h1>
-      <p class="role">{ROLE} · Founder of {codexo.name}</p>
+      <p class="role">{ROLE} at {EMPLOYER}<br />Founder of {codexo.name}</p>
       <p class="lede">{HEADLINE}</p>
       <div class="cta">
         <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Connect on LinkedIn</a>
         <a class="more" href="#work">See my projects</a>
         <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
+      </div>
+      <div class="worked">
+        <p class="worked-label">Where I’ve worked</p>
+        <ul>{WORKED_AT.map((c) => <li>{c}</li>)}</ul>
       </div>
     </div>
     <div class="hero-stage"><PixelDesk /></div>
@@ -89,6 +93,7 @@ const earlier = more.filter((m) => m.earlier);
   <section class="contact" id="about" aria-labelledby="contact-h">
     <PixelMug />
     <h2 id="contact-h">Let’s grab a coffee.</h2>
+    <p class="contact-line">Happy to talk about payments, integrations or a project you have in mind.</p>
     <div class="cta">
       <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
       <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>

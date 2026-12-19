@@ -336,3 +336,18 @@ html:not(.js) .bar { position: static; transform: none; opacity: 1; visibility: 
 .contact p, .contact .more { color: var(--ink-2); }
 .contact .more { color: var(--link); }
 @media (max-width: 820px) { .contact { padding-bottom: 120px; } .contact::after { height: 28px; } }
+
+/* v7: where I've worked */
+.hero .worked { margin-top: 44px; }
+.hero .worked-label { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-2); }
+.hero .worked ul { list-style: none; padding: 0; margin: 10px 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 0; }
+.hero .worked li { font-size: 17px; font-weight: 600; letter-spacing: -.01em; color: var(--ink); }
+.hero .worked li + li::before { content: "·"; margin: 0 14px; color: var(--ink-3, #86868b); font-weight: 400; }
+.contact .contact-line { font-size: 19px; color: var(--ink-2); max-width: 640px; margin: 14px auto 0; }
+@media (max-width: 600px) {
+  .hero .worked { margin-top: 36px; }
+  .hero .worked li { font-size: 15px; }
+  .hero .worked ul { flex-direction: column; gap: 4px; }
+  .hero .worked li + li::before { content: none; }
+  .contact .contact-line { font-size: 17px; }
+}
