@@ -7,7 +7,7 @@ interface Props {
   description?: string;
   image?: string;
 }
-const { title, description = `${NAME}, ${ROLE.toLowerCase()}: iPhone and Mac apps, web apps and automation.`, image = '/assets/work/tuck.jpg' } = Astro.props;
+const { title, description = `${NAME}, ${ROLE.toLowerCase()} and founder of Codexo Digital.`, image = '/assets/work/tuck.jpg' } = Astro.props;
 const fullTitle = title ? `${title} · ${NAME}` : `${NAME} · ${ROLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
@@ -37,9 +37,9 @@ const base = onHome ? '' : '/';
     <header class="nav">
       <nav class="nav-in" aria-label="Main">
         <a class="home" href="/">{NAME}</a>
-        <a href={`${base}#work`}>Work</a>
+        <a href={`${base}#experience`}>Experience</a>
+        <a class="hide-s" href={`${base}#work`}>Projects</a>
         <a href={`${base}#writing`}>Writing</a>
-        <a class="hide-s" href={`${base}#about`}>About</a>
         {LINKEDIN ? <a class="pill" href={LINKEDIN} rel="me noopener" target="_blank">LinkedIn</a>
           : dev ? <span class="placeholder">LinkedIn URL needed</span>
           : <a class="pill" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>}
