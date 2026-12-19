@@ -3,7 +3,7 @@
 export const NAME = 'Gian Fernandez';
 export const ROLE = 'Software engineer';
 export const HEADLINE =
-  'Tech lead with 6+ years in payments integrations, onboarding banks and payment processors for products like Google Play, YouTube and Cloud. I also run Codexo Digital, a software studio for growing businesses.';
+  'Tech lead with 6+ years in payments integrations, connecting banks and payment processors to large-scale digital products. I also run Codexo Digital, a software studio for growing businesses.';
 export const LINKEDIN = 'https://www.linkedin.com/in/gcvfernandez/';
 export const GITHUB = 'https://github.com/gcvfernandez';
 

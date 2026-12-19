@@ -301,3 +301,8 @@ footer a { color: var(--ink-2); }
   .tile-codexo { font-size: 14px; gap: 8px; }
   .nav .home { font-size: 15px; }
 }
+
+/* ---------- v4: code animation hero ---------- */
+.hero { padding-bottom: 104px; }
+.hero-stage { max-width: 1040px; margin: 64px auto 0; }
+@media (max-width: 820px) { .hero { padding-bottom: 64px; } .hero-stage { margin-top: 44px; } }
