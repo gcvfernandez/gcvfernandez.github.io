@@ -1,0 +1,57 @@
+---
+// Pixel coffee mug with rising steam, matching the hero's desk scene (32×32 grid).
+---
+<canvas class="mug" width="32" height="28" role="img" aria-label="Pixel art of a steaming cup of coffee"></canvas>
+
+<style>
+  .mug { display: block; width: 176px; height: 154px; margin: 0 auto 20px; image-rendering: pixelated; image-rendering: crisp-edges; }
+  @media (max-width: 820px) { .mug { width: 128px; height: 112px; } }
+</style>
+
+<script>
+  const MUG = [
+    '....KKKKKKKKKKKKKKKK....',
+    '...KccCCCCCCCCCCCCccK...',
+    '...KcCCCCCCCCCCCCCCcKKKK',
+    '...KWWWWWWWWWWWWWWWWKWWK',
+    '...KWWWWWWWWWWWWWWWwK.WK',
+    '...KWWWWLLWWWWWWWWWwK.WK',
+    '...KWWWLLLLWWWWWWWWwK.WK',
+    '...KWWWWLLWWWWWWWWWwKWWK',
+    '...KWWWWWWWWWWWWWWWwKKK.',
+    '...KWWWWWWWWWWWWWWWwK...',
+    '....KWWWWWWWWWWWWWwK....',
+    '.....KwwwwwwwwwwwwK.....',
+    '..KKKKKKKKKKKKKKKKKKKK..',
+    '..KSSSSSSSSSSSSSSSSSSK..',
+    '...KKKKKKKKKKKKKKKKKK...',
+  ];
+  const P: Record<string, string> = { K: '#1b1d2a', W: '#ffffff', w: '#d6dbe8', C: '#6b3e26', c: '#8a5435', L: '#c4f23a', S: '#e6dbc4' };
+
+  const cv = document.querySelector<HTMLCanvasElement>('.mug');
+  const ctx = cv?.getContext('2d');
+  if (cv && ctx) {
+    const R = (x: number, y: number, c: string) => { ctx.fillStyle = c; ctx.fillRect(x, y, 1, 1); };
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, 32, 28);
+      MUG.forEach((row, j) => { for (let i = 0; i < row.length; i++) { const c = P[row[i]]; if (c) R(4 + i, 13 + j, c); } });
+      // three wisps of steam that rise and sway
+      for (let k = 0; k < 3; k++) {
+        const phase = (t / 90 + k * 4) % 12;
+        for (let s = 0; s < 4; s++) {
+          const y = 12 - Math.floor(phase) - s * 2;
+          if (y < 0 || y > 12) continue;
+          const sway = Math.round(Math.sin((y + k * 3) / 2.2));
+          R(11 + k * 5 + sway, y, s === 0 ? '#a99f88' : '#c2b9a4');
+        }
+      }
+    };
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) draw(400);
+    else {
+      let on = false, last = 0;
+      new IntersectionObserver((e) => { on = e[0].isIntersecting; }).observe(cv);
+      const loop = (now: number) => { if (on && !document.hidden && now - last > 110) { draw(now); last = now; } requestAnimationFrame(loop); };
+      draw(0); requestAnimationFrame(loop);
+    }
+  }
+</script>

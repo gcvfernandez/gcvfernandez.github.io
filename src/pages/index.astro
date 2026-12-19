@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PixelDesk from '../components/PixelDesk.astro';
+import PixelMug from '../components/PixelMug.astro';
 import { getCollection } from 'astro:content';
 import { NAME, ROLE, HEADLINE, LINKEDIN, GITHUB, STACK, codexo, projects, more } from '../site';
 
@@ -85,7 +86,8 @@ const earlier = more.filter((m) => m.earlier);
   </section>
 
   <section class="contact" id="about" aria-labelledby="contact-h">
-    <h2 id="contact-h">Get in touch.</h2>
+    <PixelMug />
+    <h2 id="contact-h">Let’s grab a coffee.</h2>
     <div class="cta">
       <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
       <a class="more" href={GITHUB} rel="me noopener" target="_blank">GitHub</a>
