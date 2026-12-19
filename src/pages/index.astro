@@ -40,10 +40,6 @@ const earlier = more.filter((m) => m.earlier);
   <section class="section" id="experience" aria-labelledby="exp-h">
     <div class="section-head"><h2 id="exp-h">Experience.</h2></div>
     <ol class="timeline">
-      <li>
-        <span class="dates">Present</span>
-        <div><h3>{codexo.role}</h3><p>{codexo.name}</p></div>
-      </li>
       {experience.map((r) => (
         <li>
           <span class="dates">{r.dates}</span>
