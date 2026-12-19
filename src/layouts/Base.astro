@@ -1,13 +1,13 @@
 ---
 import '../styles/global.css';
-import { NAME, ROLE, LINKEDIN, GITHUB } from '../site';
+import { NAME, ROLE, EMPLOYER, LINKEDIN, GITHUB } from '../site';
 
 interface Props {
   title?: string;
   description?: string;
   image?: string;
 }
-const { title, description = `${NAME}, ${ROLE.toLowerCase()} and founder of Codexo Digital.`, image = '/assets/work/tuck.jpg' } = Astro.props;
+const { title, description = `${NAME}, ${ROLE.toLowerCase()} at ${EMPLOYER} and founder of Codexo Digital. 6+ years in payments integrations for Google products like Play and YouTube.`, image = '/assets/work/tuck.jpg' } = Astro.props;
 const fullTitle = title ? `${title} · ${NAME}` : `${NAME} · ${ROLE}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);

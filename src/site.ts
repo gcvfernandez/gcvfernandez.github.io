@@ -1,9 +1,11 @@
 // Everything the site says about you lives here.
 
 export const NAME = 'Gian Fernandez';
-export const ROLE = 'Software engineer';
+export const ROLE = 'Payments tech lead';
+export const EMPLOYER = 'Google Operations Center';
+export const WORKED_AT = ['Google Operations Center', 'Albertsons Companies', 'Deltek'];
 export const HEADLINE =
-  'Tech lead with 6+ years in payments integrations, connecting banks and payment processors to large-scale digital products. I also run Codexo Digital, a software studio for growing businesses.';
+  'I’ve spent 6+ years in payments and now lead a 13-person team that brings new payment partners onto Google’s payments platform, behind products like Play and YouTube. I also run Codexo Digital, a software studio for growing businesses.';
 export const LINKEDIN = 'https://www.linkedin.com/in/gcvfernandez/';
 export const GITHUB = 'https://github.com/gcvfernandez';
 
