@@ -12,8 +12,8 @@ const earlier = more.filter((m) => m.earlier);
 <Base>
   <section class="hero">
     <h1>{NAME}</h1>
-    <p class="role">{ROLE}. I build apps people use.</p>
-    <p class="lede">Native iPhone and Mac apps, web apps, and automation that takes repetitive work off people’s plates, carried all the way from idea to the App Store.</p>
+    <p class="role">I’m a software engineer who ships apps to the App Store.</p>
+    <p class="lede">I write Swift for iPhone and Mac and TypeScript for the web. When I catch myself doing a chore twice, I automate it.</p>
     <div class="cta">
       <a class="btn" href="#work">See my work</a>
       {LINKEDIN ? <a class="more" href={LINKEDIN} rel="me noopener" target="_blank">Connect on LinkedIn</a>
@@ -22,7 +22,7 @@ const earlier = more.filter((m) => m.earlier);
     <p class="facts">
       {YEARS ? <span>{YEARS} years building software</span> : dev ? <span class="placeholder">Years of experience</span> : null}
       <span>Swift and TypeScript</span>
-      <span>Shipping on the App Store</span>
+      <span>Tuck is live on the App Store</span>
     </p>
   </section>
 
@@ -45,7 +45,7 @@ const earlier = more.filter((m) => m.earlier);
   <section class="section alt" aria-labelledby="projects">
     <div class="section-head">
       <h2 id="projects">Projects.</h2>
-      <p>Things I built for people I know, and for myself.</p>
+      <p>I built one for my family and friends, and one for my own desk.</p>
     </div>
     <div class="cards">
       {projects.map((p) => (
@@ -65,7 +65,7 @@ const earlier = more.filter((m) => m.earlier);
   <section class="section" aria-labelledby="open-source">
     <div class="section-head">
       <h2 id="open-source">More on GitHub.</h2>
-      <p>Smaller tools and earlier work, all open source.</p>
+      <p>Smaller tools and earlier work. You can read the code for each one on GitHub.</p>
     </div>
     <div class="list">
       {open.map((m) => (
@@ -80,7 +80,7 @@ const earlier = more.filter((m) => m.earlier);
   <section class="section alt" id="writing" aria-labelledby="writing-h">
     <div class="section-head">
       <h2 id="writing-h">Writing.</h2>
-      <p>Write-ups of the automation I build for everyday life.</p>
+      <p>I write up the automations I run at home, with the workflows behind them.</p>
     </div>
     {posts.map((p) => (
       <a class="post-card reveal" href={`/posts/${p.id}/`}>
@@ -99,7 +99,7 @@ const earlier = more.filter((m) => m.earlier);
     <div class="about">
       <img src="/assets/profile.png" alt={NAME} width="220" height="220" loading="lazy" />
       <div>
-        <h2 id="about-h" class="big">I like taking an idea all the way to something people actually use: designed, built, shipped and looked after.</h2>
+        <h2 id="about-h" class="big">I take an app from the first sketch to the App Store listing, and I keep fixing it after people download it.</h2>
         <dl>
           <dt>Role</dt><dd>{ROLE}</dd>
           {YEARS ? <><dt>Experience</dt><dd>{YEARS} years building software</dd></> : dev ? <><dt>Experience</dt><dd><span class="placeholder">Years of experience</span></dd></> : null}
@@ -113,7 +113,7 @@ const earlier = more.filter((m) => m.earlier);
 
   <section class="contact section alt" aria-labelledby="contact-h">
     <h2 id="contact-h">Let’s talk.</h2>
-    <p>Hiring a software engineer? I’d like to hear what you’re building.</p>
+    <p>{LINKEDIN ? "If you’re hiring a software engineer, message me on LinkedIn and tell me what your team builds." : "If you’re hiring a software engineer, you can see all my code on GitHub."}</p>
     <div class="cta">
       {LINKEDIN ? <a class="btn" href={LINKEDIN} rel="me noopener" target="_blank">Message me on LinkedIn</a>
         : dev ? <span class="placeholder">LinkedIn button goes here</span> : null}
